@@ -7,7 +7,7 @@ interface AdminLayoutProps {
 
 export default async function AdminLayout({ children }: AdminLayoutProps) {
   const user = await getUser();
-  if (!user || !user?.isAdmin) redirect("/");
+  if (!user || !user?.isAdmin) redirect("/login");
 
   return children;
 }

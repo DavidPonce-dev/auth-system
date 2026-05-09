@@ -53,7 +53,7 @@ export async function loginService({
 }: UserLoginReq): Promise<UserLoginRes> {
   const cookieStore = await cookies();
 
-  const user = { id: 1, email, isAdmin: false };
+  const user = { id: 1, email, isAdmin: true };
 
   const token = signToken(user);
 

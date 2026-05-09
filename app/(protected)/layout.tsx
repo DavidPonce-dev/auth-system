@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getUser } from "../../lib/auth";
+import { getUser } from "@/lib/auth";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -7,7 +7,7 @@ interface LayoutProps {
 
 export default async function ProtectedLayout({ children }: LayoutProps) {
   const user = await getUser();
-  if (!user) redirect("/");
+  if (!user) redirect("/login");
 
   return children;
 }
