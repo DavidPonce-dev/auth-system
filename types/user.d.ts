@@ -19,7 +19,9 @@ export interface UserRegisterRes {
   user: User | null;
 }
 
-export type UserLoginReq = UserRegisterReq;
+export interface UserLoginReq extends UserRegisterReq {
+  remember: boolean;
+}
 
 export interface UserLoginRes extends Omit<UserRegisterRes, "user"> {
   user: UserResponse | null;

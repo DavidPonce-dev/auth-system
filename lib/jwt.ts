@@ -14,7 +14,11 @@ function getJWTSecret(): string {
 const JWT_SECRET = getJWTSecret();
 
 export function signToken(payload: object) {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "1h" });
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: "1m" });
+}
+
+export function signRefreshToken(payload: object) {
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: "15d" });
 }
 
 export function verifyToken<T>(token: string) {

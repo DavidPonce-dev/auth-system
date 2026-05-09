@@ -1,21 +1,14 @@
 "use server";
 import { cookies } from "next/headers";
-import { signToken, verifyToken } from "@/lib/jwt";
+import { signToken, signRefreshToken, verifyToken } from "@/lib/jwt";
+import { accessTokenCookieOptions, refreshTokenCookieOptions } from "@/lib/settings";
 import {
   UserLoginRes,
   UserLoginReq,
   UserRegisterReq,
   UserRegisterRes,
   User,
-} from "../types/user";
-
-const cookieConfig = {
-  maxAge: 60 * 60 * 24 * 7, // 1 week,
-  path: "/",
-  httpOnly: true, // only accessible by the server
-  domain: process.env.HOST ?? "localhost",
-  secure: process.env.NODE_ENV === "production",
-};
+} from "@/types/user";
 
 export async function isAuthenticated(): Promise<boolean> {
   const cookieStore = await cookies();
@@ -50,6 +43,8 @@ export async function registerService({
 
 export async function loginService({
   email,
+  password,
+  remember,
 }: UserLoginReq): Promise<UserLoginRes> {
   const cookieStore = await cookies();
 
@@ -57,8 +52,12 @@ export async function loginService({
 
   const token = signToken(user);
 
-  cookieStore.set("auth_token", token, cookieConfig);
+  cookieStore.set("auth_token", token, accessTokenCookieOptions);
 
+  if (remember) {
+    const refreshToken = signRefreshToken(user);
+    cookieStore.set("refresh_token", refreshToken, refreshTokenCookieOptions);
+  }
   return {
     error: null,
     message: "Login successful",
@@ -69,4 +68,5 @@ export async function loginService({
 export async function logout() {
   const cookieStore = await cookies();
   cookieStore.delete({ name: "auth_token", path: "/" });
+  cookieStore.delete({ name: "refresh_token", path: "/" });
 }

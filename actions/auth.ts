@@ -43,6 +43,7 @@ export async function loginAction( prevState: FormState | null, formData: FormDa
   const fields = {
     password: formData?.get("password") as string,
     email: formData?.get("email") as string,
+    remember: formData?.get("remember") === "on",
   };
 
   const validatedFields = SigninFormSchema.safeParse(fields);
