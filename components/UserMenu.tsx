@@ -1,8 +1,9 @@
 "use client";
 import { User } from "@/types/user";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ShieldIcon } from "./Icons";
+import { ShieldIcon, ChevronDownIcon, HomeIcon, XIcon } from "./Icons";
 import { logout } from "@/lib/auth";
 
 interface UserMenuProps {
@@ -10,9 +11,12 @@ interface UserMenuProps {
 }
 
 export function UserMenu({ user }: UserMenuProps) {
+  const router = useRouter();
   const [showUserMenu, setShowUserMenu] = useState(false);
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
+    setShowUserMenu(false);
+    router.push("/login");
   };
   return (
     <div className="flex items-center gap-3">
@@ -30,19 +34,7 @@ export function UserMenu({ user }: UserMenuProps) {
               className="flex items-center gap-2 px-3 py-2 text-sm text-foreground hover:bg-muted rounded-md transition-colors"
             >
               <span className="hidden sm:inline">{user.email}</span>
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
+              <ChevronDownIcon className="w-4 h-4" />
             </button>
 
             {showUserMenu && (
@@ -66,14 +58,14 @@ export function UserMenu({ user }: UserMenuProps) {
                   href="/dashboard"
                   className="w-full px-4 py-2 text-left text-sm text-foreground hover:bg-muted flex items-center gap-2"
                 >
-                  <ShieldIcon className="w-4 h-4" />
+                  <HomeIcon className="w-4 h-4" />
                   Dashboard
                 </Link>
                 <button
                   onClick={() => handleLogout()}
                   className="w-full px-4 py-2 text-left text-sm text-foreground hover:bg-muted flex items-center gap-2"
                 >
-                  <ShieldIcon className="w-4 h-4" />
+                  <XIcon className="w-4 h-4" />
                   Logout
                 </button>
               </div>
