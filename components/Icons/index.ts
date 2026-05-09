@@ -13,3 +13,6 @@ export { SettingsIcon } from './SettingsIcon';
 export { KeyIcon } from './KeyIcon';
 export { BarChartIcon } from './BarChartIcon';
 export { HomeIcon } from './HomeIcon';
+export { ChevronDownIcon } from './ChevronDownIcon';
+export { GoogleIcon } from './GoogleIcon';
+export { GitHubIcon } from './GitHubIcon';
