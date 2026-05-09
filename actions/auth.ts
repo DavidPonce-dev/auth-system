@@ -22,7 +22,6 @@ export async function registerAction(
     return {
       success: false,
       message: "Validation error",
-      strapiErrors: null,
       zodErrors: flattenedErrors.fieldErrors,
       data: fields,
     };
@@ -65,5 +64,5 @@ export async function loginAction( prevState: FormState | null, formData: FormDa
     };
   }
 
-  redirect("/");
+  redirect("/dashboard");
 }

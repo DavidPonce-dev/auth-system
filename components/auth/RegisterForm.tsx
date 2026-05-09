@@ -8,9 +8,8 @@
  * con validación de fortaleza de contraseña en tiempo real.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useFormStatus } from 'react-dom';
 import { useActionState } from 'react';
 import { toast } from 'sonner';
@@ -22,7 +21,6 @@ import { MailIcon } from '@/components/Icons';
 import { PasswordStrengthMeter } from '@/components/ui/PasswordStrengthMeter';
 
 interface FieldErrors {
-  name?: string;
   email?: string;
   password?: string;
   confirmPassword?: string;
@@ -60,9 +58,6 @@ function SubmitButton() {
  * con validación de fortaleza de contraseña en tiempo real.
  */
 export function RegisterForm() {
-  const router = useRouter();
-  const processedRef = useRef(false);
-  
   // Estados para el indicador de fortaleza de contraseña.
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -71,24 +66,16 @@ export function RegisterForm() {
   
   const [state, formAction] = useActionState(registerAction, null);
 
-  // Redirige al login después de un registro exitoso.
-  // Muestra toast si hay error.
+  // Muestra toast si hay error de registro.
   useEffect(() => {
-    if (processedRef.current) return;
-    if (state === null) return;
-    
     if (state?.success === false) {
       toast.error(state.message ?? 'An error occurred');
-    } else {
-      processedRef.current = true;
-      router.push('/login');
     }
-  }, [state, router]);
+  }, [state]);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     const formData = new FormData(e.currentTarget);
     const data = {
-      name: formData.get('name'),
       email: formData.get('email'),
       password: formData.get('password'),
       confirmPassword: formData.get('confirmPassword'),

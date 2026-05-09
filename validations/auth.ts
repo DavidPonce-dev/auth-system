@@ -4,7 +4,7 @@ export const SigninFormSchema = z.object({
   email: z.email("Please enter a valid email address"),
   password: z
     .string()
-    .min(6, "Password must be at least 6 characters")
+    .min(8, "Password must be at least 8 characters")
     .max(100, "Password must be less than 100 characters"),
 });
 
@@ -12,7 +12,7 @@ export const SignupFormSchema = z.object({
   email: z.email("Please enter a valid email address"),
   password: z
     .string()
-    .min(6, "Password must be at least 6 characters")
+    .min(8, "Password must be at least 8 characters")
     .max(100, "Password must be less than 100 characters"),
 });
 
@@ -23,20 +23,10 @@ export type FormState = {
   success?: boolean;
   message?: string;
   data?: {
-    identifier?: string;
-    username?: string;
     email?: string;
     password?: string;
   };
-  strapiErrors?: {
-    status: number;
-    name: string;
-    message: string;
-    details?: Record<string, string[]>;
-  } | null;
   zodErrors?: {
-    identifier?: string[];
-    username?: string[];
     email?: string[];
     password?: string[];
   } | null;
