@@ -28,7 +28,7 @@ export default async function AdminPage() {
             </div>
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Role</dt>
-              <dd className="text-foreground font-semibold text-destructive">Admin</dd>
+              <dd className="text-foreground font-semibold">Admin</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-muted-foreground">Status</dt>
