@@ -6,9 +6,9 @@ import { OnUrlChange } from "@/hooks/useAuth";
 import { getUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Auth System - Secure Authentication",
+  title: "AuthHub - Secure Authentication Template",
   description:
-    "A secure authentication system built with Next.js, featuring JWT-based auth, protected routes, and role-based access control.",
+    "A secure authentication system built with Next.js 16, featuring JWT-based auth, protected routes, and role-based access control.",
 };
 
 interface RootLayoutProps {
